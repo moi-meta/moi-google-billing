@@ -1,0 +1,6 @@
+build/
+*.class
+*.keystore
+*.jks
+.env
+local.properties

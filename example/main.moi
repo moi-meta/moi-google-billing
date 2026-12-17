@@ -1,0 +1,41 @@
+(import
+  moi/build
+  moi/view
+  moi/theme
+  moi-google-billing:billing)
+
+(defstruct Page
+  [serial 0]
+  [request #f]
+  [message "Waiting for inventory"]
+  [price #f])
+
+(defevent update [page event]
+  (on (native-view key kind data width height)
+    => (cond
+         [(equal? kind "size") page]
+         [(equal? kind "available")
+          (Page-update page [message "Ready"] [price data])]
+         [else (Page-update page [message kind] [price #f])]))
+  (on (request action)
+    => (let ([next (+ 1 page.serial)])
+         (Page-update page
+           [serial next]
+           [price #f]
+           [request (action next)])))
+  (else => page))
+
+(defview screen [page]
+  (view/themed theme/day
+    (view/stack :screen :center :center
+      (view/column :controls 10 :center
+        (view/label :message page.message)
+        (if page.price
+          (view/button :buy (string-append "Buy · " page.price)
+            (list 'request billing/purchase))
+          (view/spacer :no-price))
+        (view/button :refresh "Restore" (list 'request billing/refresh)))
+      (billing/session :store (build/setting "product")
+        (build/setting "publicKey") page.request))))
+
+(view/run (Page-new) update screen)

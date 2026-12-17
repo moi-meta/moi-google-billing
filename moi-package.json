@@ -1,0 +1,54 @@
+{
+  "name": "moi-google-billing",
+  "version": "0.1.0",
+  "native": {
+    "abi": 2,
+    "sdk": {
+      "min": "0.60.1",
+      "before": "1.0.0"
+    },
+    "targets": {
+      "android-arm64-v8a": {
+        "sources": [
+          "android/java/org/moi/googlebilling/GoogleBilling.java"
+        ]
+      },
+      "android-x86_64": {
+        "sources": [
+          "android/java/org/moi/googlebilling/GoogleBilling.java"
+        ]
+      }
+    },
+    "android": {
+      "views": {
+        "moi-google-billing": "org.moi.googlebilling.GoogleBilling"
+      },
+      "maven": [
+        "com.android.billingclient:billing:8.3.0"
+      ],
+      "constraints": [
+        "androidx.activity:activity:1.2.3",
+        "androidx.annotation:annotation-experimental:1.4.1",
+        "androidx.annotation:annotation:1.8.1",
+        "androidx.arch.core:core-common:2.1.0",
+        "androidx.arch.core:core-runtime:2.1.0",
+        "androidx.collection:collection:1.1.0",
+        "androidx.concurrent:concurrent-futures:1.1.0",
+        "androidx.core:core-ktx:1.10.1",
+        "androidx.core:core:1.10.1",
+        "androidx.fragment:fragment:1.1.0",
+        "androidx.lifecycle:lifecycle-common:2.3.1",
+        "androidx.lifecycle:lifecycle-livedata-core:2.3.1",
+        "androidx.lifecycle:lifecycle-livedata:2.1.0",
+        "androidx.lifecycle:lifecycle-runtime:2.3.1",
+        "androidx.lifecycle:lifecycle-viewmodel:2.3.1",
+        "com.google.android.gms:play-services-base:18.5.0",
+        "com.google.android.gms:play-services-basement:18.9.0",
+        "com.google.android.gms:play-services-tasks:18.2.0",
+        "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.1.0",
+        "org.jetbrains:annotations:23.0.0"
+      ]
+    }
+  }
+}
