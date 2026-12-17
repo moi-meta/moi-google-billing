@@ -2,14 +2,14 @@
 
 One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps.
 
-[Install 0.1.0](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.0) with moi 0.60.1 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+[Install 0.1.1](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.1) with moi 0.60.1 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
 
 ## Try the [sample](example/main.moi)
 
 Copy [example](example/) into a writable directory and run the commands below there. Replace the sample application ID and product with your registered test app and non-consumable SKU. Set `MOI_PUBLIC_PLAY_PUBLIC_KEY` to the store’s base64 RSA public key without PEM headers. Use a licensed tester and a store-approved build to exercise checkout. The sample displays status only. It never grants access or acknowledges payments. Public settings are visible in the APK. Never put signing keys, service credentials or server secrets in the manifest.
 
 ```sh
-moi add moi-google-billing@0.1.0 --flavor play
+moi add moi-google-billing@0.1.1 --flavor play
 moi build . --flavor play --target arm64-v8a --release --write-lock
 # Review the resolved dependencies and SHA-256 values before packaging.
 moi build . --flavor play --target arm64-v8a --release --offline
@@ -46,6 +46,8 @@ The adapter uses the first eligible one-time offer. It checks the signed purchas
 Events may repeat or be lost. Reconcile inventory on return and handle revocation through the store. Never log purchase tokens. The adapter keeps no persistent entitlement cache. Use server-side idempotency and separate unknown, pending and unowned states.
 
 ## Dependencies and checks
+
+Version 0.1.1 fixes standalone billing builds. Version 0.1.0 forced an empty ListenableFuture artifact even in apps without Guava. Update the package pin and regenerate each affected Maven lock. In a billing-only build, check that the runtime lock includes listenablefuture 1.0. In a combined build, Guava can provide the class instead.
 
 Google Play Billing 8.3.0 contributes the Play billing permission and store integration. No AdMob SDK is selected.
 Check the merged manifest and [exact Maven pins](moi-package.json). Review vendor terms and data disclosures before distributing. The wrapper is MIT licensed. Third-party SDKs retain their own terms.
