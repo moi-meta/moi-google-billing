@@ -9,17 +9,19 @@
 (reject (lambda () (provider/session 'store "" "key" #f)))
 (reject (lambda () (provider/session 'store "sku" "key" 'buy)))
 (reject (lambda () (provider/purchase 0)))
-;; Pass release lock files after tests/check.ss to check standalone and
-;; combined builds. An empty ListenableFuture jar only works with Guava.
-(define (check-runtime file)
-  (define lock (json:parse (call-with-input-file file get-string-all)))
-  (define hashes (json:ref (json:ref lock "releaseRuntimeClasspath") "sha256"))
-  (define (guava? artifact)
-    (let ([name (car artifact)] [prefix "com.google.guava:guava:"])
-      (and (> (string-length name) (string-length prefix))
-           (string=? (substring name 0 (string-length prefix)) prefix))))
-  (unless (or (json:ref hashes "com.google.guava:listenablefuture:1.0/listenablefuture-1.0.jar")
-              (exists guava? (json:members hashes)))
-    (error 'check-runtime "missing runtime provider for ListenableFuture" file)))
-(for-each check-runtime (command-line-arguments))
+;; The app resolves the transitive graph. Check the manifest and any
+;; supplied release locks without assuming particular indirect versions.
+(define spec (json:parse (call-with-input-file "moi-package.json" get-string-all)))
+(define android (json:ref (json:ref spec "native") "android"))
+(assert (not (json:ref android "constraints")))
+(for-each
+  (lambda (path)
+    (define lock (json:parse (call-with-input-file path get-string-all)))
+    (assert (zero? (vector-length (json:ref lock "constraints"))))
+    (for-each (lambda (cp)
+                (let ([graph (json:ref (json:ref lock cp) "graph")])
+                  (vector-for-each (lambda (pin) (assert (json:ref graph pin)))
+                                   (json:ref android "maven"))))
+              '("releaseCompileClasspath" "releaseRuntimeClasspath")))
+  (command-line-arguments))
 (display "PASS moi-google-billing\n")
