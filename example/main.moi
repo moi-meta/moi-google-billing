@@ -15,7 +15,7 @@
     => (cond
          [(equal? kind "size") page]
          [(equal? kind "available")
-          (Page-update page [message "Ready"] [price data])]
+           (Page-update page [message "Ready"] [price data])]
          [else (Page-update page [message kind] [price #f])]))
   (on (request action)
     => (let ([next (+ 1 page.serial)])
