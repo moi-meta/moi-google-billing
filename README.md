@@ -2,14 +2,16 @@
 
 One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps.
 
-[Install 0.1.2](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.2) with moi 0.60.1 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+[Install 0.1.3](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.3) with moi 0.71.0 or later in the 0.x series. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.2).
 
 ## Try the [sample](example/main.moi)
 
 Copy [example](example/) into a writable directory and run the commands below there. Replace the sample application ID and product with your registered test app and non-consumable SKU. Set `MOI_PUBLIC_PLAY_PUBLIC_KEY` to the store’s base64 RSA public key without PEM headers. Use a licensed tester and a store-approved build to exercise checkout. The sample displays status only. It never grants access or acknowledges payments. Public settings are visible in the APK. Never put signing keys, service credentials or server secrets in the manifest.
 
 ```sh
-moi add moi-google-billing@0.1.2 --flavor play
+moi add moi-google-billing@0.1.3 --flavor play
 moi build . --flavor play --target arm64-v8a --release --write-lock
 # Review the resolved dependencies and SHA-256 values before packaging.
 moi build . --flavor play --target arm64-v8a --release --offline
