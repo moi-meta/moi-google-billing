@@ -4,25 +4,26 @@
   moi/theme
   moi-google-billing:billing)
 
-(defstruct Page
-  [serial 0]
-  [request #f]
-  [message "Waiting for inventory"]
-  [price #f])
+(defstruct Page {
+  .serial 0
+  .request #f
+  .message "Waiting for inventory"
+  .price #f
+})
 
 (defevent update [page event]
-  (on (native-view key kind data width height)
+  (on :native-view [key kind data width height]
     => (cond
-         [(equal? kind "size") page]
-         [(equal? kind "available")
-           (Page-update page [message "Ready"] [price data])]
-         [else (Page-update page [message kind] [price #f])]))
-  (on (request action)
-    => (let ([next (+ 1 page.serial)])
+         (when (equal? kind "size") => page)
+         (when (equal? kind "available") =>
+           (Page-update page {.message "Ready" .price data}))
+         (else => (Page-update page {.message kind .price #f}))))
+  (on :request [action]
+    => (let [next (+ 1 page.serial)]
          (Page-update page
-           [serial next]
-           [price #f]
-           [request (action next)])))
+           {.serial next
+             .price #f
+             .request (action next)})))
   (else => page))
 
 (defview screen [page]
