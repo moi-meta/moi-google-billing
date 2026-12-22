@@ -1,21 +1,21 @@
 # moi-google-billing
 
-Use [moi-google-billing 0.2.0](https://github.com/moi-meta/moi-google-billing/tree/v0.2.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.1.3](https://github.com/moi-meta/moi-google-billing/tree/v0.1.3) and its original pins.
+**0.3.0** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-google-billing@0.3.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-google-billing@0.3.0) · [For moi 1.0.x](https://github.com/moi-meta/moi-google-billing/tree/v0.2.0)
 
 One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps.
 
-The [sample app](example/main.moi) on `main` uses [moi 0.85.0 syntax](https://github.com/moi-meta/moi/blob/v0.85.0/docs/language.md). For older SDKs, use the matching package tag.
+The [sample app](example/main.moi) on `main` uses [moi 1.1.0 syntax](https://github.com/moi-meta/moi/blob/v1.1.0/docs/language.md). For older SDKs, use the matching package tag.
 
-[Install 0.2.0](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.2.0) with moi 0.85.0 to 1.0.x. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
+[Install 0.3.0](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.3.0) with moi 1.1.x. Targets Android arm64-v8a and x86_64. This is an independent community adapter using moi’s experimental [native view host](https://github.com/moi-meta/moi/blob/v0.60.1/docs/native-views.md).
 
-The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-google-billing/releases/tag/v0.1.2).
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed.
 
 ## Try the [sample](example/main.moi)
 
 Copy [example](example/) into a writable directory and run the commands below there. Replace the sample application ID and product with your registered test app and non-consumable SKU. Set `MOI_PUBLIC_PLAY_PUBLIC_KEY` to the store’s base64 RSA public key without PEM headers. Use a licensed tester and a store-approved build to exercise checkout. The sample displays status only. It never grants access or acknowledges payments. Public settings are visible in the APK. Never put signing keys, service credentials or server secrets in the manifest.
 
 ```sh
-moi add moi-google-billing@0.2.0 --flavor play
+moi add moi-google-billing@0.3.0 --flavor play
 moi build . --flavor play --target arm64-v8a --release --write-lock
 # Review the resolved dependencies and SHA-256 values before packaging.
 moi build . --flavor play --target arm64-v8a --release --offline
@@ -59,3 +59,18 @@ Google Play Billing 8.3.0 contributes the Play billing permission and store inte
 Check the merged manifest and [exact Maven pins](moi-package.json). Review vendor terms and data disclosures before distributing. The wrapper is MIT licensed. Third-party SDKs retain their own terms.
 
 For the host checks, use [moi 0.61.0 or later](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). Run `scheme --libdirs "path/to/moi/scheme;src" --script tests/check.ss` with Chez on Windows. Use a colon between directories on Unix. This checks request construction and validation. Test lifecycle and error paths on Android. Use sandbox accounts to verify cancellation, restoration and interrupted checkout before production.
+
+## Public API
+
+Select a call for its parameters, return value, examples and source. For local help use `moi api list moi-google-billing`.
+
+### `moi-google-billing`
+
+`(import moi-google-billing:google-billing)`
+
+| Call | Purpose |
+| --- | --- |
+| [`(google-billing/acknowledge serial token)`](https://moi-meta.github.io/moi/v1.1.0/#moi-google-billing@0.3.0/acknowledge) | Confirm the current purchased token only after verification and grant. Skip this when your server acknowledges purchases. |
+| [`(google-billing/purchase serial)`](https://moi-meta.github.io/moi/v1.1.0/#moi-google-billing@0.3.0/purchase) | Request checkout in response to a user action after showing the available price. Advance the request serial. |
+| [`(google-billing/refresh serial)`](https://moi-meta.github.io/moi/v1.1.0/#moi-google-billing@0.3.0/refresh) | Query ownership and localized price. Increase the positive serial across all requests to this session. |
+| [`(google-billing/session key product public-key action)`](https://moi-meta.github.io/moi/v1.1.0/#moi-google-billing@0.3.0/session) | Mount one non-consumable product in a root stack. Pass a stable key, SKU, base64 store public key and #f or a numbered request. Use a new key for another product. |

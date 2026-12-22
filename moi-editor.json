@@ -1,26 +1,74 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-google-billing": {
       "acknowledge": {
         "summary": "Confirm the current purchased token only after verification and grant. Skip this when your server acknowledges purchases.",
         "returns": "A numbered request for session. Success emits owned.",
-        "example": "(@ 3 token)"
+        "example": "(@ 3 token)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          },
+          "token": {
+            "type": "string",
+            "description": "Verified purchase token."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "session": {
         "summary": "Mount one non-consumable product in a root stack. Pass a stable key, SKU, base64 store public key and #f or a numbered request. Use a new key for another product.",
         "returns": "A non-interactive Android anchor. Handle native-view events and verify tokens before granting access.",
-        "example": "(@ :store \"upgrade\" public-key #f)"
+        "example": "(@ :store \"upgrade\" public-key #f)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "product": {
+            "type": "string",
+            "description": "Store product identifier."
+          },
+          "public-key": {
+            "type": "string",
+            "description": "Base64 public key from the store console."
+          },
+          "action": {
+            "type": "request or #f",
+            "description": "Pending command for this control. Pass #f when idle."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "refresh": {
         "summary": "Query ownership and localized price. Increase the positive serial across all requests to this session.",
         "returns": "A request to pass to session. Inventory also refreshes on resume.",
-        "example": "(@ 1)"
+        "example": "(@ 1)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "purchase": {
         "summary": "Request checkout in response to a user action after showing the available price. Advance the request serial.",
         "returns": "A request for session. Completion arrives through native-view events.",
-        "example": "(@ 2)"
+        "example": "(@ 2)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       }
     }
   }
