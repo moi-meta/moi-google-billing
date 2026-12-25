@@ -1,10 +1,9 @@
 package org.moi.googlebilling;
 
 import android.app.Activity;
-import android.view.View;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.moi.scheme.MoiView;
+import org.moi.scheme.MoiService;
 import com.android.billingclient.api.*;
 import java.util.Collections;
 import java.util.List;
@@ -16,7 +15,7 @@ import java.security.spec.X509EncodedKeySpec;
 import java.nio.charset.StandardCharsets;
 
 /** One non-consumable product per mounted session. No entitlement cache. */
-public final class GoogleBilling implements MoiView {
+public final class GoogleBilling implements MoiService {
     private Activity activity;
     private Channel channel;
     private String sku, publicKey;
@@ -24,13 +23,9 @@ public final class GoogleBilling implements MoiView {
     private boolean closed, resumed, busy, refreshing;
     private boolean available;
 
-    @Override public View mount(Activity owner, Channel sink) {
+    @Override public void attach(Activity owner, Channel sink) {
         activity = owner;
         channel = sink;
-        View anchor = new View(owner);
-        anchor.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        channel.ready(false);
-        return anchor;
     }
 
     private void emit(String event, String value) {

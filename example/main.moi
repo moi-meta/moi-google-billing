@@ -12,9 +12,8 @@
 })
 
 (defevent update [page event]
-  (on :native-view [key kind data width height]
+  (on :native-service [:store kind data]
     => (cond
-         (when (equal? kind "size") => page)
          (when (equal? kind "available") =>
            (Page-update page {.message "Ready" .price data}))
          (else => (Page-update page {.message kind .price #f}))))
@@ -28,15 +27,13 @@
 
 (defview screen [page]
   (view/themed theme/day
-    (view/stack :screen :center :center
+    (billing/session :store (build/setting "product") (build/setting "publicKey") page.request
       (view/column :controls 10 :center
         (view/label :message page.message)
         (if page.price
           (view/button :buy (string-append "Buy · " page.price)
             (list 'request billing/purchase))
           (view/spacer :no-price))
-        (view/button :refresh "Restore" (list 'request billing/refresh)))
-      (billing/session :store (build/setting "product")
-        (build/setting "publicKey") page.request))))
+        (view/button :refresh "Restore" (list 'request billing/refresh))))))
 
 (view/run (Page-new) update screen)

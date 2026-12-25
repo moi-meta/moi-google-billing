@@ -1,7 +1,7 @@
 (library (moi-google-billing)
   (export session refresh purchase acknowledge)
   (import (chezscheme)
-          (prefix (moi view) view/)
+          (prefix (moi view tree) view/)
           (prefix (moi json) json/))
 
   (define-record-type request (fields serial action token))
@@ -35,7 +35,6 @@
         (cons "action" (if action (request-action action) ""))
         (cons "token" (if action (request-token action) "")))))
 
-  ;; (session key product public-key #f) returns a non-interactive stack child.
-  ;; Pass (refresh 1) or (purchase 2) in model state. Use a distinct key for each product.
-  (define (session key product public-key action)
-    (view/size 1 1 (view/native-view key "moi-google-billing" (settings product public-key action)))))
+  ;; Keep the owner mounted across requests. A new key starts a fresh session.
+  (define (session key product public-key action owner)
+    (view/native-service key "moi-google-billing" (settings product public-key action) owner)))

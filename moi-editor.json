@@ -20,9 +20,9 @@
         "since": "0.1.0"
       },
       "session": {
-        "summary": "Mount one non-consumable product in a root stack. Pass a stable key, SKU, base64 store public key and #f or a numbered request. Use a new key for another product.",
-        "returns": "A non-interactive Android anchor. Handle native-view events and verify tokens before granting access.",
-        "example": "(@ :store \"upgrade\" public-key #f)",
+        "summary": "Attach billing for one non-consumable product to a stable owner. Change the key when switching products or public keys.",
+        "returns": "The owner with a billing service. Handle (native-service key kind data) in the reducer. Removing the owner closes the session.",
+        "example": "(@ :store \"upgrade\" public-key #f page)",
         "parameters": {
           "key": {
             "type": "key",
@@ -38,11 +38,16 @@
           },
           "action": {
             "type": "request or #f",
-            "description": "Pending command for this control. Pass #f when idle."
+            "description": "Numbered command or #f when idle. A restored request never replays checkout on attachment."
+          },
+          "owner": {
+            "type": "element",
+            "description": "Existing UI element that stays mounted for the session. Billing adds no layout or accessibility node."
           }
         },
         "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
-        "since": "0.1.0"
+        "since": "0.5.0",
+        "errors": "Invalid product, public key or request raises an error. Store failures arrive as service events."
       },
       "refresh": {
         "summary": "Query ownership and localized price. Increase the positive serial across all requests to this session.",
@@ -59,7 +64,7 @@
       },
       "purchase": {
         "summary": "Request checkout in response to a user action after showing the available price. Advance the request serial.",
-        "returns": "A request for session. Completion arrives through native-view events.",
+        "returns": "A request for session. Completion arrives through native-service events.",
         "example": "(@ 2)",
         "parameters": {
           "serial": {
